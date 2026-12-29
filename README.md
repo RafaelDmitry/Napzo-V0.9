@@ -1,8 +1,15 @@
 # Napzo Travel Ticket Lab v0.9
 
-Snapshot of the v0.9 experiment. For local use, run `npm run dev` and open http://localhost:4173/.
+Napzo is a location alarm for passengers. Pin your stop and choose when to wake up based on distance, remaining route length, or estimated arrival time.
 
-Independent prototype. Use Node 24 and npm run dev for local testing. Run npm test and npm run build for the server bundle. The deployed site contains no repository credentials or modifications to the GitHub Pages projects.
+[Try Napzo v0.9](https://rafaeldmitry.github.io/Napzo-V0.9/) and select **Open in Browser** → **Try simulation** to test the alarm without GPS.
+
+## Run locally
+
+With Node.js 24 installed, run `npm run dev` from the project root and open [localhost:4173](http://localhost:4173/). Run `npm test` to check the alarm logic and `npm run build` to create the server bundle.
+
+## Credits and map data
+
 The slider is adapted from pacekit's Motion Slider (https://21st.dev/@pacekit/components/motion-slider, https://ui.pacekit.dev/r/motion-slider.json). The segmented selector and theme change are independent CSS/JS adaptations of Théo Balick's segmented control and Arunachalam's theme wipe on 21st.dev. Original vehicle artwork, ride animations and ticket layout. The user-provided Napzo Railway assets include the Zozo sprite, mark and fonts. Leaflet, Lucide and font licenses are included in web/ To rebuild component.js, run npm ci in src followed by npm run build.
 Semarang vector tiles in web/tiles are an extract via https://openfreemap.org/ in OpenMapTiles format, © OpenStreetMap contributors (ODbL, https://www.openstreetmap.org/copyright). Remaining map tiles are fetched as needed. Global text searches sent on submit use Photon. GPS distances and alarms run locally and are not continuously reliable if the device is asleep or the tab is hidden. In the original Radius mode transport changes the interaction and the trigger uses straight-line distance.
 
