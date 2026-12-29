@@ -1,0 +1,19 @@
+Napzo · Jakarta examples
+
+MRT Jakarta, Lebak Bulus to Bundaran HI
+Adapted route geometry, running time and station positions from ModaHub by PetakPeta
+https://modahub.petakpeta.com/gtfs/mrt-jakarta.zip
+© OpenStreetMap contributors https://www.openstreetmap.org/copyright
+Open Database License 1.0 https://opendatacommons.org/licenses/odbl/1-0/
+Database Contents License 1.0 https://opendatacommons.org/licenses/dbcl/1-0/
+The adapted rail dataset is available in ../transit/rail.json.
+
+Transjakarta, Blok M to Monumen Nasional
+Adapted route geometry, journey duration and stop positions from GTFS Static
+© 2026 PT Transportasi Jakarta https://gtfs.transjakarta.co.id/files/file_gtfs.zip
+CC BY 4.0 https://creativecommons.org/licenses/by/4.0/
+
+Car, motorbike and walking examples
+OSRM, FOSSGIS https://routing.openstreetmap.de/about.html
+© OpenStreetMap contributors https://www.openstreetmap.org/copyright
+Motorbike uses the car profile. All demo durations are illustrative.
