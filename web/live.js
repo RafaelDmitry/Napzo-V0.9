@@ -41,6 +41,12 @@ function runBoard(mode){
  const plane=mode===4;
  let available=plane?['adsb','avinor']:['fin'],source=available[0],turn=0;
  modal('<div class="radar"><h2>'+tr(plane?'Live flights':'Live ships',plane?'Penerbangan live':'Kapal live')+'</h2><div id="providers" class="tabstrip"></div><p id="scope"></p><div class="lookup"><input id="lookupId" type="search" autocomplete="off"><button id="lookupGo">'+tr('Find','Cari')+'</button></div><div id="zoneBar"></div><div id="resultNote" role="status"></div><div id="reportList"></div><div id="providerFoot"></div><button class="link" id="manualLive">'+tr('Enter my ticket manually','Isi tiket secara manual')+'</button></div>');
+ $('manualLive').onclick=()=>{if(ride!==mode)$('choices').children[mode].click();voyagePlanner(true)};
+ if(location.hostname.endsWith('.github.io')){
+  $('scope').textContent=tr('Live reports need a server. On GitHub Pages, use the arrival time on your ticket to set your alarm.','Laporan live memerlukan server. Di GitHub Pages, gunakan jam tiba di tiket untuk mengatur alarm.');
+  $('lookupId').parentElement.remove();
+  return
+ }
  const host=$('providers'),list=$('reportList'),note=$('resultNote'),input=$('lookupId'),zone=$('zoneBar');
  const valid=n=>n===turn&&host.isConnected&&$('dialog').open;
  const tabs=()=>ticketTabs(host,available.map(s=>sources9[s]),available.indexOf(source),n=>pick(available[n]));
@@ -83,7 +89,6 @@ function runBoard(mode){
  }
  $('lookupGo').onclick=()=>load(input.value.trim(),zone.dataset.hub||'');
  input.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();$('lookupGo').click()}};
- $('manualLive').onclick=()=>{if(ride!==mode)$('choices').children[mode].click();voyagePlanner(true)};
  pick(source)
 }
 function liveDraft(row,db,i){
