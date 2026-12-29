@@ -1,0 +1,103 @@
+/* A transport selection plays one action and comes to rest. */
+.tripOwl{width:100%;height:100%;display:block;overflow:visible;--beat:2.35s}
+.tripOwl .contact{opacity:.22}
+.tripOwl .smileEye{opacity:0}
+.tripOwl .visorPane path:first-child{fill-opacity:.32}
+.tripOwl .visorPane path+path{opacity:.84}
+#dialog .collection .look{min-height:calc(min(236px,58vw,31dvh) + 12px)}
+.collection .look:has(.tripOwl){background:none}
+#dialog #portrait:has(.tripOwl){width:min(236px,58vw,31dvh);filter:none}
+#dialog .outfit-picker button{min-height:44px;position:relative}
+#dialog .outfit-picker button[aria-pressed=true]:after{content:'';width:16px;height:3px;border-radius:2px;position:absolute;bottom:2px;background:currentColor}
+#dialog .outfit-picker button:active{background:var(--selected)}
+#dialog .outfit-picker button:focus-visible{outline-offset:-2px}
+#dialog .outfit-picker button:hover{background:var(--selected)}
+#dialog .look .replayTrip{position:absolute;right:4px;bottom:2px;color:var(--quiet);width:44px;height:44px;display:grid;place-items:center}
+#dialog .look .replayTrip:hover{background:var(--selected);color:var(--lav)}
+#dialog .look .replayTrip svg{width:21px;height:21px}
+#dialog .look .replayTrip[hidden],.still #dialog .look .replayTrip{display:none}
+@media (prefers-reduced-motion:reduce){#dialog .look .replayTrip{display:none}}
+@media(max-width:378px){#dialog:has(.collection){padding-inline:10px;width:98vw}.outfit-picker{gap:0;padding:0}}
+.tripOwl g{animation-duration:var(--beat);animation-timing-function:cubic-bezier(.35,.05,.21,1);animation-fill-mode:both}
+.tripOwl .travelHead{transform-origin:128px 152px}
+.tripOwl .lean{transform-origin:128px 198px}
+.tripOwl .eyelid{animation-name:tripBlink}
+@keyframes tripBlink{0%,10%,15%,80%,85%,100%{transform:none}12.5%,82%{transform:scaleY(.14)}}
+
+.tripOwl.train .peak{animation-name:tipPeak;transform-origin:187px 65px}
+.tripOwl.train .saluting{animation-name:saluteRail;transform-origin:62px 159px}
+.tripOwl.train .lean{animation-name:leanRail}
+.tripOwl.train .openEye{animation-name:railOpen}
+.tripOwl.train .smileEye{animation-name:railWink}
+@keyframes tipPeak{0%,25%,67%,100%{transform:none}34%,52%{transform:rotate(6deg)}60%{transform:rotate(-2deg)}}
+@keyframes saluteRail{0%,8%,100%{transform:rotate(-32deg) translateY(21px)}24%{transform:rotate(2deg)}35%,53%{transform:translateY(-13px)}62%{transform:none}74%{transform:rotate(-35deg) translateY(22px)}}
+@keyframes leanRail{0%,100%{transform:none}22%{transform:rotate(2deg)}36%,53%{transform:translateY(4px) rotate(-3deg)}}
+@keyframes railOpen{0%,26%,64%,100%{opacity:1}30%,60%{opacity:0}}
+@keyframes railWink{0%,26%,64%,100%{opacity:0}30%,60%{opacity:1}}
+
+.tripOwl.bus{--beat:2.05s}
+.tripOwl.bus .busPass{transform-origin:93px 165px;animation-name:tapCard}
+.tripOwl.bus .validator{transform-origin:51px 211px;animation-name:validCard}
+.tripOwl.bus .travelHead{animation-name:watchCard}
+.tripOwl.bus .glance{animation-name:findReader}
+@keyframes tapCard{0%,100%{transform:translate(7px,-10px) rotate(-14deg)}18%{transform:translate(0,-22px) rotate(-5deg)}36%,47%{transform:translate(-4px,10px) rotate(3deg)}61%{transform:translate(2px,-15px) rotate(-9deg)}}
+@keyframes validCard{0%,36%{opacity:.08;transform:scale(.5)}45%{opacity:1;transform:scale(1.16)}55%,100%{opacity:1;transform:none}}
+@keyframes watchCard{23%,46%{transform:translateY(6px) rotate(-7deg)}70%{transform:rotate(2deg)}}
+@keyframes findReader{12%,51%{transform:translate(-6px,5px)}}
+
+.tripOwl.car{--beat:2.8s}
+.tripOwl.car .travelHead{animation-name:snuggle}
+.tripOwl.car .cushionLeft{animation-name:puffUp;transform-origin:75px 185px}
+.tripOwl.car .hugLeft{animation-name:cuddle}
+.tripOwl.car .hugRight{animation-name:holdPillow}
+.tripOwl.car .eyelid{animation-name:none}
+.tripOwl.car .glance{animation-name:snuggleEyes}
+.tripOwl.car .dozing{opacity:0;animation-name:cozyBlink}
+@keyframes snuggle{10%{transform:translateY(-5px) rotate(4deg)}28%,59%{transform:translate(-9px,8px) rotate(-13deg)}38%{transform:translate(-8px,5px) rotate(-9deg)}80%{transform:rotate(3deg)}}
+@keyframes puffUp{23%,58%{transform:scale(1.09,.82)}70%{transform:scale(.99,1.08)}}
+@keyframes cuddle{17%{transform:translate(-5px,-4px)}32%,61%{transform:translate(5px,2px) rotate(-3deg)}}
+@keyframes holdPillow{31%,58%{transform:translate(12px,-6px)}}
+@keyframes snuggleEyes{0%,20%,70%,100%{opacity:1}24%,65%{opacity:0}}
+@keyframes cozyBlink{0%,20%,70%,100%{opacity:0}24%,65%{opacity:1}}
+
+.tripOwl.motorbike{--beat:2.2s}
+.tripOwl.motorbike .visorPane{transform-origin:128px 80px;animation-name:lowerVisor}
+.tripOwl.motorbike .travelHead{animation-name:rideNod}
+.tripOwl.motorbike .windTail{animation-name:scarfWind;transform-origin:80px 165px}
+@keyframes lowerVisor{0%,19%{transform:scaleY(.1)}30%{transform:scaleY(1.05)}36%,100%{transform:none}}
+@keyframes rideNod{15%{transform:translateY(-5px)}28%{transform:translateY(8px) rotate(2deg)}37%{transform:translateY(-2px)}60%{transform:rotate(-4deg)}}
+@keyframes scarfWind{20%,61%{transform:rotate(14deg) scaleX(1.03)}34%,75%{transform:rotate(-5deg) scaleX(.94)}48%{transform:rotate(19deg)}}
+
+.tripOwl.plane{--beat:2.55s}
+.tripOwl.plane .paperPlane{transform-origin:136px 168px;animation-name:jetArc}
+.tripOwl.plane .lean{animation-name:lookUp}
+.tripOwl.plane .glance{animation-name:followPlane}
+@keyframes jetArc{0%,100%{transform:translate(-25px,12px) rotate(13deg)}16%{transform:translate(-40px,13px) rotate(19deg)}39%{transform:translate(14px,-16px) rotate(-19deg)}55%{transform:translate(5px,-23px) rotate(-10deg)}70%{transform:translate(-11px,-3px) rotate(7deg)}}
+@keyframes lookUp{13%{transform:translateY(4px)}40%,53%{transform:rotate(-5deg) translateY(-6px)}}
+@keyframes followPlane{0%,100%{transform:translate(1px,2px)}39%,52%{transform:translate(7px,-4px)}}
+
+.tripOwl.boat{--beat:3s}
+.tripOwl.boat .lean{animation-name:deckRoll;transform-origin:128px 205px}
+.tripOwl.boat .waveFront{animation-name:tide}
+.tripOwl.boat .travelHead{animation-name:counterRoll}
+.tripOwl.boat .spray{animation-name:seaSpray;transform-origin:20px 211px;opacity:0}
+@keyframes deckRoll{17%{transform:rotate(7deg) translateY(6px)}43%{transform:rotate(-8deg) translateY(-7px)}66%{transform:rotate(5deg) translateY(4px)}86%{transform:rotate(-2deg)}}
+@keyframes counterRoll{18%{transform:rotate(-5deg)}47%{transform:rotate(6deg)}69%{transform:rotate(-3deg)}}
+@keyframes tide{17%,63%{transform:translate(-6px,5px)}42%,85%{transform:translate(5px,-4px)}}
+@keyframes seaSpray{0%,35%{opacity:0;transform:translateY(13px) scale(.4)}41%{opacity:1}50%{opacity:1;transform:translateY(-13px)}57%,100%{opacity:0;transform:translateY(-6px) scale(.8)}}
+
+.tripOwl.walk{--beat:3s}
+.tripOwl.walk .stepA{animation-name:stepLeft;transform-origin:92px 198px}
+.tripOwl.walk .stepB{animation-name:stepRight;transform-origin:92px 198px}
+.tripOwl.walk .lean{animation-name:hike}
+.tripOwl.walk .hikePack{animation-name:bagSwing;transform-origin:71px 137px}
+.tripOwl.walk .mapFold{animation-name:readMap;transform-origin:140px 180px}
+.tripOwl.walk .mapPin{animation-name:locatePin;transform-origin:155px 174px}
+.tripOwl.walk .glance{animation-name:checkMap}
+@keyframes stepLeft{0%,25%{transform:none}12%{transform:translate(-6px,-10px) rotate(-12deg)}}
+@keyframes stepRight{0%,24%,50%{transform:none}36%{transform:translate(-6px,-10px) rotate(-12deg)}}
+@keyframes hike{12%{transform:translate(6px,-6px) rotate(3deg)}25%,50%{transform:none}37%{transform:translate(-6px,-5px) rotate(-3deg)}68%{transform:rotate(4deg) translateY(4px)}}
+@keyframes bagSwing{16%,40%{transform:rotate(10deg)}27%,53%{transform:rotate(-2deg)}}
+@keyframes readMap{0%,45%{transform:translateY(5px) scaleX(.68) rotate(6deg)}60%,82%{transform:translateY(-9px) scaleX(1.04) rotate(-4deg)}100%{transform:none}}
+@keyframes locatePin{0%,56%{transform:scale(.2)}68%{transform:scale(1.24)}79%,100%{transform:none}}
+@keyframes checkMap{50%,79%{transform:translate(4px,6px)}}

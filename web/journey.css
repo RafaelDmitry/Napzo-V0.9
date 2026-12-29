@@ -1,0 +1,79 @@
+#transitOpen{min-height:25px;font-size:14px;line-height:1.25;color:var(--lav);margin-left:auto;padding:3px 10px;background:var(--selected);border-radius:7px}
+#transitOpen:hover{box-shadow:0 0 0 1px var(--lav)}
+#triggers:not(.hasTransit) [data-kind="3"],#triggers:not(.hasTransit) [data-kind="4"]{display:none}
+#triggers.hasTransit button{font-size:14px;gap:2px}
+#triggers.hasTransit svg{display:none}
+#smartRow{display:flex;align-items:center;gap:5px;border-top:1px dashed var(--rule);padding-top:7px;margin-top:7px}
+#smartRow span{color:var(--quiet);font-size:13px;line-height:1.25;flex:1}
+#smartRow strong{font-size:14px;color:var(--lav);white-space:nowrap}
+#smartRow button{min-height:30px;width:29px;border-radius:8px;background:var(--hover)}
+#smartRow button:disabled{opacity:.4}
+#upcoming{font-size:15px;color:var(--lav);margin-top:12px}
+#upcoming:empty{display:none}
+#dialog:has(.servicePicker){padding:25px;width:min(95vw,515px);max-height:90dvh;scrollbar-width:thin}
+#dialog .servicePicker h2{font-size:26px;margin-bottom:18px}
+.tabstrip{display:flex;gap:3px;background:var(--head);padding:4px;border-radius:12px;min-height:43px}
+.tabstrip button{flex:1;position:relative;isolation:isolate;min-height:35px;font-size:15px;color:var(--quiet)}
+.tabstrip button[aria-pressed=true]{color:var(--lav)}
+.tabstrip .bubble{position:absolute;inset:0;background:var(--selected);z-index:-1;border-radius:9px}
+.servicePicker :is(input,select){background:var(--head);border:1px solid var(--rule);border-radius:9px;height:42px;font:700 15px Nunito;color:var(--ink);width:100%;padding:0 10px;outline-offset:0;min-width:0}
+.servicePicker input:focus,.servicePicker select:focus{outline:2px solid var(--lav)}
+.servicePicker label{font-size:13px;display:block;margin-bottom:4px;letter-spacing:1.1px}
+.stations,.pickDate{display:grid;grid-template-columns:minmax(0,1fr) 34px minmax(0,1fr);align-items:end;position:relative;margin-top:14px}
+.stations>div,.pickDate>div{min-width:0}
+#reverse{height:42px;color:var(--lav);font-size:22px}
+#suggestStops{position:absolute;z-index:2;top:100%;left:0;right:0;max-height:195px;overflow:auto;background:var(--head);padding:7px;border-radius:10px;box-shadow:0 10px 35px #0d091c55;border:1px solid var(--rule)}
+#suggestStops button{display:block;text-align:left;padding:5px 9px;width:100%;font-size:15px}
+#suggestStops button:hover{background:var(--hover)}
+.pickDate{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.lineRow{display:flex;align-items:center;gap:12px;margin-top:12px}
+.lineRow label{margin:0}
+#selectLine{height:37px;appearance:none;padding-right:28px;background-image:linear-gradient(45deg,transparent 50%,var(--quiet) 50%),linear-gradient(135deg,var(--quiet) 50%, transparent 50%);background-repeat:no-repeat;background-size:6px 6px;background-position:calc(100% - 16px) 52%,calc(100% - 10px) 52%}
+#serviceNote{font-size:14px;margin:14px 0 10px}
+.serviceItem{border-top:1px solid var(--rule)}
+.serviceChoice{justify-content:space-between;width:100%;text-align:left;font-size:16px;min-height:63px;border-radius:0}
+.serviceChoice strong{font-size:16px;color:var(--lav);white-space:nowrap}
+.serviceChoice small{display:block;font-size:14px}
+.stages ol{padding-left:11px;max-height:196px;overflow:auto;scrollbar-width:thin;margin:10px 0 16px}
+.stages li{list-style:none;display:flex;justify-content:space-between;border-left:2px solid var(--lav);padding:5px 8px 5px 16px;position:relative;margin:0;font-size:14px;gap:10px}
+.stages li:before{content:"";position:absolute;top:11px;left:-5px;width:7px;height:7px;border-radius:100%;background:var(--panel);border:1px solid var(--lav)}
+.stages li time{white-space:nowrap}
+.stages .primary{font-size:16px;height:40px;margin:0}
+#attribution{margin-top:15px;font-size:13px;color:var(--quiet)}
+#services{max-height:36dvh;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;padding:0 4px}
+#ticket:has(#smartRow:not([hidden])){--space:8px}
+#ticket:has(#smartRow:not([hidden])) .cap{display:none}
+@media(max-width:760px){
+ #ticket:has(#smartRow:not([hidden])){--space:5px;max-height:78%}
+ #ticket #triggers.hasTransit{gap:3px}
+ #ticket #triggers.hasTransit button{font-size:13px}
+ #smartRow span{font-size:12px}
+ #ticket #transitOpen{font-size:13px;padding:3px 7px}
+ #dialog:has(.servicePicker){padding:19px 14px}
+ .servicePicker :is(input,select){font-size:14px;padding:0 6px}
+ .pickDate{grid-template-columns:1.15fr 1fr;gap:7px}
+ .serviceChoice,.serviceChoice strong{font-size:14px}
+ .serviceChoice small{font-size:13px}
+ .servicePicker label{font-size:12px}
+ #services{max-height:34dvh}
+ #trip .row{flex-wrap:wrap}
+}
+@media(max-height:765px) and (max-width:760px){
+ #ticket:has(#smartRow:not([hidden])){--space:3px;max-height:82%}
+ #ticket:has(#smartRow:not([hidden])) #tip{display:none}
+}
+@media(max-height:670px) and (max-width:760px){
+ #ticket #triggers.hasTransit button{font-size:12px}
+ #smartRow{margin-top:2px;padding-top:2px}
+ body:not([data-state]) #ticket:has(#smartRow:not([hidden])) .top h1{display:none}
+ body:not([data-state]) #ticket:has(#smartRow:not([hidden])) .top{height:14px;padding:0}
+ body:not([data-state]) #ticket:has(#smartRow:not([hidden])) #gps{display:none}
+ #ticket:has(#smartRow:not([hidden])) .place:before{display:none}
+ #ticket #smartRow span{font-size:11px}
+}
+#cityTabs{background:var(--hover);margin-bottom:7px}
+#results #cityTabs button{width:auto;justify-content:center;padding:6px 5px;font-size:14px}
+#results .quickService i{color:var(--lav)}
+#results p{color:var(--quiet)}
+#results .quickService+p{border-top:1px dashed var(--rule);padding-top:12px;margin-top:7px}
+.examples{margin-top:16px;padding-top:14px;border-top:1px dashed var(--rule)}

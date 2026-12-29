@@ -1,0 +1,200 @@
+#openLive{color:var(--lav);min-height:27px;gap:5px;padding:1px 7px;font-size:14px;border:1px solid var(--rule);margin-left:auto}
+#openLive:before,.trackStatus:before{content:"";width:7px;height:7px;background:#73cdb8;border-radius:50%;display:inline-block}
+#openLive:not([hidden])+#transitOpen{margin-left:5px}
+#dialog:has(.radar){width:min(95vw,520px);padding:24px;max-height:92dvh;scrollbar-width:thin}
+.radar #scope{font-size:15px;min-height:42px}
+.lookup,#zoneBar,#snoozes{display:flex;gap:7px;align-items:center}
+.lookup input{background:var(--head);border:1px solid var(--rule);border-radius:9px;height:42px;padding:7px 12px}
+.lookup input:focus{outline:1px solid var(--lav)}
+.lookup button{padding:0 17px;min-height:42px;background:var(--btn);color:white}
+#zoneBar:not(:empty){margin:10px 0;flex-wrap:wrap}
+#zoneBar button{font-size:14px;border:1px solid var(--rule);flex:1;min-width:42px}
+#zoneBar button[aria-pressed=true]{color:var(--lav);background:var(--selected);border-color:var(--lav)}
+#resultNote,#providerFoot,#reportCard,.reportHint{font-size:13px;color:var(--quiet);padding-block:8px}
+#reportList{max-height:39dvh;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}
+#reportList button{width:100%;border-radius:0;justify-content:space-between;text-align:left;border-top:1px solid var(--rule);padding:10px 5px;gap:8px;font-size:15px}
+#reportList button span{display:grid;gap:2px;overflow-wrap:anywhere}
+#reportList button span+span{text-align:right;flex:none;font-size:14px;color:var(--lav)}
+#reportList button:hover{background:var(--hover)}
+#reportList button:disabled{opacity:.62}
+#reportList .oldReport small:last-child{color:var(--alert)}
+#providerFoot{border-top:1px solid var(--rule)}
+.reportHint{padding:0 0 9px}
+#reportCard b,.reportHint b{color:var(--lav)}
+#reportCard a{color:inherit;text-decoration:underline}
+#readings{padding-block:0 9px}
+#progress{display:none}
+#readings .liner{margin:25px 22px 10px;height:4px;background:var(--rule);border-radius:6px}
+.liner div{position:relative;height:100%;border-radius:6px;background:var(--lav);transition:width .45s}
+.liner span{width:48px;position:absolute;bottom:-3px;right:-24px;filter:drop-shadow(0 1px 2px #150c3680)}
+.liner svg,.reportedMobile svg{width:100%;display:block}
+.reportedMobile{filter:drop-shadow(0 1px 4px #000a)}
+.counts{display:flex;justify-content:space-between;gap:3px}
+.counts>div{display:grid;gap:3px}
+.counts>div+div{text-align:center}
+.counts>div:last-child{text-align:right}
+.counts small,.elapsed,.trackStatus{color:var(--quiet);font-size:13px}
+.counts b{font-size:17px;font-variant-numeric:tabular-nums}
+.elapsed:not(:empty){margin-top:8px}
+.trackStatus{margin-top:6px}
+.trackStatus:before{background:var(--lav);margin-right:7px}
+#snoozes{flex-wrap:wrap;justify-content:center;padding-bottom:8px;font-size:14px}
+#snoozes button{background:var(--selected);padding:5px 11px;color:var(--lav)}
+#snoozes small{width:100%;text-align:center}
+#ticket #nap:has(.bed){width:116px;max-width:33%;bottom:13px}
+#nap:has(.bed):before{display:none}
+#nap[data-mood]:has(.bed):after{position:absolute;top:4%;left:23%;font:600 13px Fredoka;transform:rotate(-12deg);color:var(--lav)}
+#nap[data-mood=nearby]:after{content:'!'}
+#nap[data-mood=delayed]:after{content:'…'}
+#nap[data-mood=lost]:after{content:'?'}
+#nap[data-mood=lost] .curled{animation:confused 2s infinite}
+#nap[data-mood=delayed] .bedclock{animation:waitClock 2s infinite}
+.owl.bed{animation:none}
+.bed{--breath:2.8s}
+.bed .restFace{transform-origin:85px 120px;animation:softNap var(--breath) ease-in-out infinite}
+/* Both mandibles meet at y=94. The lower one carries the tongue. */
+.bed .bill{transform-origin:87px 94px;transform:translateY(2.5px) scaleX(.9)}
+.bed .lowerBill,.bed .upperBill{transform-origin:87px 94px}
+.bed .lowerBill{transform:scaleY(.43)}
+.bed.sleeping .lowerBill{animation:breathLower var(--breath) ease-in-out infinite}
+.bed.sleeping .upperBill{animation:breathUpper var(--breath) ease-in-out infinite}
+@keyframes breathLower{0%,84%,100%{transform:scaleY(.43)}39%,47%{transform:scaleY(.82)}}
+@keyframes breathUpper{0%,84%,100%{transform:none}39%,47%{transform:translateY(-1.7px) scaleY(.9)}}
+.bed .dreamBubble{transform-origin:95px 97px;animation:sleepBubble var(--breath) ease-in-out infinite}
+.bed .kitty{transform:translate(163px,88px)}
+.bed.sleeping .catPillow{transform-origin:154px 120px;animation:snuggleCat var(--breath) ease-in-out infinite}
+.bed .sleepHug{animation:holdCat var(--breath) ease-in-out infinite}
+.bed.sleeping .quilt{transform-origin:104px 162px;animation:duvetLift var(--breath) ease-in-out infinite}
+.bed.ringing .dreamBubble,.still .bed .dreamBubble{display:none}
+@media(prefers-reduced-motion:reduce){.bed .dreamBubble{display:none}}
+.bed .bedclock{transform-origin:200px 105px;transform:translate(4px,23px) scale(.83)}
+.bed .eye{animation:none}
+.bed .sleepZ{animation:letterOne var(--breath) ease-in-out infinite}
+.bed .sleepLetters>g:nth-child(2) .sleepZ{animation-name:letterTwo}
+.bed .sleepLetters>g:nth-child(3) .sleepZ{animation-name:letterThree}
+@keyframes letterOne{0%,2%,86%,100%{opacity:0}11%,69%{opacity:1}}
+@keyframes letterTwo{0%,19%,86%,100%{opacity:0}28%,69%{opacity:1}}
+@keyframes letterThree{0%,36%,86%,100%{opacity:0}45%,69%{opacity:1}}
+/* Calm wake-up. Start under the quilt, yawn, rub one eye, then blink. */
+.bed.waking{--rise:2.95s}
+.bed.waking .restFace{transform:translateY(-5px) rotate(-5deg);animation:wakeStretch var(--rise) ease-in-out both}
+.bed.waking .rubWing{transform-origin:43px 122px;animation:rubCheek var(--rise) ease-in-out both}
+.bed.waking .sleepHug{animation:none}
+.bed.waking .catTilt{animation:catNuzzle var(--rise) ease-in-out both}
+.bed.waking .upperBill{animation:yawnUpper var(--rise) ease-in-out both}
+.bed.waking .lowerBill{animation:yawnLower var(--rise) ease-in-out both}
+.bed.waking .wakeLids{opacity:0;animation:openLids var(--rise) steps(1) both}
+.bed.waking .rubLid{opacity:0;animation:openRubLid var(--rise) steps(1) both}
+.bed.waking .firstPeek,.bed.waking .lastPeek{transform-origin:87px 88px;animation:openEyeSlow var(--rise) ease-out both}
+.bed.waking .lastPeek{animation-name:openEyeLate}
+@keyframes wakeStretch{0%,9%{transform:none}24%,31%{transform:translate(-3px,-11px) rotate(-12deg)}46%,58%{transform:translate(2px,-3px) rotate(-8deg)}78%{transform:translateY(-7px) rotate(-4deg)}}
+@keyframes rubCheek{0%,26%,72%,100%{transform:none}40%,55%{transform:translate(15px,-40px) rotate(-27deg) scale(1.08)}48%,62%{transform:translate(9px,-33px) rotate(-5deg)}}
+@keyframes catNuzzle{32%{transform:rotate(5deg)}56%,72%{transform:translate(-4px,-3px) rotate(-12deg)}}
+@keyframes yawnUpper{0%,8%,40%,100%{transform:none}23%,30%{transform:translateY(-3px) scale(1.02,.9)}}
+@keyframes yawnLower{0%,8%,40%,100%{transform:scaleY(.43)}23%,30%{transform:scale(1.02,1.1)}}
+@keyframes openLids{0%,81%{opacity:1}51%,85%,100%{opacity:0}}
+@keyframes openRubLid{0%,81%{opacity:1}64%,85%,100%{opacity:0}}
+@keyframes openEyeSlow{0%,50%,82%{opacity:0;transform:scaleY(.1)}54%,72%{opacity:1;transform:scaleY(.78)}78%,88%,100%{opacity:1;transform:none}}
+@keyframes openEyeLate{0%,63%,82%{opacity:0;transform:scaleY(.1)}69%,78%,88%,100%{opacity:1;transform:none}}
+/* The camera stays fixed on Zozo. The edge of this SVG crops the departing kitten. */
+.owl.bed.ringing{--leap:1.18s;overflow:hidden}
+.bed.ringing .bedCamera{transform-origin:101px 83px;animation:alarmCamera .74s ease-out both}
+@keyframes alarmCamera{
+ 0%,35%{transform:none}
+ 43%{transform:translate(-2px,1px) scale(.96)}
+ 49%{transform:translate(1.8px,-1.6px) scale(.96)}
+ 56%{transform:translate(-1.4px,.8px) scale(.96)}
+ 63%{transform:translate(1px,-.6px) scale(.963)}
+ 71%{transform:translate(-.5px,.3px) scale(.965)}
+ 85%,100%{transform:scale(.97)}
+}
+.bed.ringing .kitty{transform:translateX(340px);animation:catExit var(--leap) linear both}
+.bed.ringing .catArc{animation:catArc var(--leap) linear both}
+@keyframes catExit{
+ 0%,14%{transform:translateX(163px)}
+ 20%{transform:translateX(160px);animation-timing-function:cubic-bezier(.18,.34,.53,.86)}
+ 48%{transform:translateX(181px);animation-timing-function:cubic-bezier(.49,0,.77,.62)}
+ 100%{transform:translateX(340px)}
+}
+@keyframes catArc{
+ 0%,9%{transform:translateY(88px)}
+ 13%{transform:translateY(81px)}
+ 20%{transform:translateY(96px) scale(1.05,.87);animation-timing-function:cubic-bezier(.2,.84,.42,1)}
+ 49%{transform:translateY(29px) scale(.74);animation-timing-function:cubic-bezier(.5,0,.8,.45)}
+ 100%{transform:translateY(118px) scale(.74)}
+}
+.bed.ringing .catClosed{opacity:0;animation:catShut var(--leap) steps(1) both}
+.bed.ringing .catAlert{animation:catStartle var(--leap) steps(1) both}
+.bed.ringing .catCry{transform-origin:153px 103px;animation:catGasp var(--leap) ease-out both}
+.bed.ringing .catTilt{animation:catLook var(--leap) ease-in-out both}
+.bed.ringing .catBody{animation:archBack var(--leap) ease-out both}
+.bed.ringing .catTail{transform-origin:54px 4px;animation:lashTail var(--leap) ease-in-out both}
+.bed.ringing .hindNear{transform-origin:51px 12px;animation:kickBack var(--leap) ease-in-out both}
+.bed.ringing .hindFar{transform-origin:34px 20px;animation:foldBackPaw var(--leap) ease-in-out both}
+.bed.ringing .foreFar{transform-origin:4px 18px;animation:flailLeft var(--leap) ease-out both}
+.bed.ringing .foreNear{transform-origin:15px 32px;animation:flailRight var(--leap) ease-in-out both}
+.bed.ringing .flashCrown{transform-origin:0 -38px;animation:shockCrown var(--leap) ease-out both}
+.bed.ringing .catDrops{animation:scatterDrops var(--leap) ease-out both}
+.bed.ringing .catJolt{transform:scaleX(-1);animation:shockZig var(--leap) steps(1) both}
+@keyframes catShut{0%{opacity:1}8%,100%{opacity:0}}
+@keyframes catStartle{0%{opacity:0}8%,100%{opacity:1}}
+@keyframes catGasp{0%,14%{transform:scale(.48)}29%{transform:scale(1.08,1.2)}57%,100%{transform:none}}
+@keyframes catLook{0%,14%{transform:none}20%{transform:rotate(6deg)}37%{transform:rotate(-12deg)}58%{transform:rotate(-6deg)}89%,100%{transform:rotate(-29deg)}}
+@keyframes archBack{0%,20%{transform:translateY(10px) scale(.19)}35%{transform:translateY(2px) scale(.95,1.05)}48%,59%{transform:none}88%,100%{transform:rotate(-15deg)}}
+@keyframes lashTail{0%,20%{transform:rotate(90deg)}37%{transform:rotate(17deg)}53%{transform:rotate(-13deg)}74%{transform:rotate(23deg)}}
+@keyframes kickBack{0%,22%{transform:rotate(44deg)}35%{transform:rotate(-19deg)}52%{transform:rotate(8deg)}73%,100%{transform:rotate(39deg)}}
+@keyframes foldBackPaw{0%,22%{transform:rotate(-55deg)}39%{transform:rotate(17deg)}55%{transform:rotate(-18deg)}72%,100%{transform:rotate(26deg)}}
+@keyframes flailLeft{0%,21%{transform:rotate(-91deg)}38%{transform:rotate(4deg)}56%{transform:rotate(-13deg)}80%,100%{transform:rotate(-58deg)}}
+@keyframes flailRight{0%,22%{transform:rotate(93deg)}38%{transform:rotate(22deg)}54%{transform:rotate(43deg)}72%,100%{transform:rotate(85deg)}}
+@keyframes shockCrown{0%,8%{transform:scale(0)}16%{transform:scale(1.18) rotate(-7deg)}25%,45%{transform:scale(.88) rotate(7deg)}51%,100%{transform:scale(0)}}
+@keyframes scatterDrops{0%,26%{opacity:0;transform:scale(1)}35%{opacity:1;transform:scale(1.12)}58%{opacity:1;transform:scale(1.25)}68%,100%{opacity:0;transform:scale(1.38) translateY(6px)}}
+@keyframes shockZig{0%,21%,100%{opacity:0}10%{opacity:1}}
+#sleepSample .bed *{animation:none!important}
+#sleepSample .dreamBubble,#sleepSample .sleepLetters{display:none}
+.bed.ringing .curled,.bed.ringing .quilt,.bed.ringing .sleepHug{opacity:0;animation:tuckAway .28s steps(1,end) both}
+.bed.ringing .sit{transform-origin:100px 145px;animation:sitUp .72s cubic-bezier(.22,.72,.36,1) both}
+.bed.ringing .lap{transform-origin:100px 153px;animation:foldBack .72s ease-out both}
+.bed.ringing .startledWing{transform-origin:48px 130px;animation:fling .74s both}
+.bed.ringing .shiver{transform-origin:100px 144px;animation:shudder .34s .38s steps(1,end) 5}
+.bed.ringing .shockInk{animation:penShake .28s steps(1,end) infinite}
+.bed.ringing .echo{opacity:.65;animation-direction:reverse;animation-delay:-.14s}
+.bed.ringing .bedclock{animation:jingle9 .095s linear infinite alternate}
+:root:not(.day) .bed.ringing .echo path{fill:#e4c2ff}
+.bed.ringing .soundwaves{animation:flash9 .45s ease-in-out infinite alternate}
+#dialog .collection .look:has(.bed){padding:0;background:none}
+#dialog #portrait:has(.bed){width:min(236px,58vw,31dvh);filter:none}
+#portrait .owl.bed{filter:none}
+#dialog .collection #shockPreview{font-size:14px}
+@keyframes softNap{0%,100%{transform:none}39%,47%{transform:translate(-.5px,-3.5px) rotate(-2deg)}82%{transform:translateY(1px) rotate(1deg)}}
+@keyframes sleepBubble{0%,16%{opacity:0;transform:scale(.1)}32%{opacity:1}54%{opacity:1;transform:scale(1)}81%,100%{opacity:0;transform:scale(.12)}}
+@keyframes snuggleCat{44%{transform:translate(1px,-1px) rotate(3deg)}83%{transform:rotate(-3deg)}}
+@keyframes holdCat{44%{transform:translate(1px,-4px)}83%{transform:translate(-1px,1px)}}
+@keyframes duvetLift{42%,48%{transform:scaleY(1.095)}}
+/* The alarm gets a short head start. The seat stays on the mattress through the recoil. */
+@keyframes tuckAway{from{opacity:1}to{opacity:0}}
+@keyframes sitUp{
+ 0%,38.88%{opacity:0;transform:translate(-13px,0) rotate(5deg) scale(.89,.87)}
+ 38.89%{opacity:1;transform:translate(-13px,0) rotate(5deg) scale(.89,.87)}
+ 59%{transform:rotate(3deg) scale(.97,1.09)}
+ 76%{transform:rotate(-2deg) scale(1.02,.94)}
+ 90%{transform:scale(.99,1.025)}
+ 100%{transform:none}
+}
+@keyframes foldBack{0%,38.88%{opacity:0;transform:scale(.75,1.6)}38.89%{opacity:1}65%{transform:scale(1.04,.81)}100%{transform:none}}
+@keyframes fling{0%,38%{transform:rotate(-52deg)}59%{transform:rotate(24deg)}79%{transform:rotate(-7deg)}100%{transform:none}}
+@keyframes shudder{0%,100%{transform:none}16%{transform:rotate(-1.3deg)}33%{transform:rotate(.9deg)}50%{transform:translate(-1px,1px)}66%{transform:rotate(1.1deg)}83%{transform:rotate(-.9deg)}}
+@keyframes penShake{0%,100%{transform:none}25%{transform:translate(1px,-4px)}50%{transform:translate(-1px,2px)}75%{transform:translateY(-2px)}}
+@keyframes jingle9{from{transform:translate(4px,22px) rotate(-13deg) scale(.83)}to{transform:translate(4px,18px) rotate(13deg) scale(.83)}}
+@keyframes flash9{to{opacity:.3}}
+@keyframes confused{45%{translate:3px 0}55%{translate:-3px 0}}
+@keyframes waitClock{50%{translate:0 -6px}}
+@media(max-width:760px){#ticket #openLive{font-size:13px;padding:1px 5px}#ticket .vehicles label{font-size:11px}.radar #scope{font-size:14px}#dialog:has(.radar){padding:20px 15px}#readings .counts b{font-size:15px}#readings .elapsed,#readings .trackStatus,.counts small{font-size:12px}#ticket #nap:has(.bed){max-width:32%}#ticket #transitOpen{padding:3px 5px}#zoneBar{gap:4px}}
+@media(max-width:370px){#ticket .vehicles:has(#openLive:not([hidden])) label{display:none}#ticket #openLive{margin-left:0}#ticket #travelName{margin-left:auto}#zoneBar button{font-size:12px;min-width:35px}}
+.ticketOwl{display:block;float:right;width:58px;margin-left:6px}
+.owl.check .wingA{animation:showTicket 3.5s ease-in-out infinite}
+.victory{display:inline-block;width:52px;vertical-align:middle;position:relative;margin-right:13px}
+.victory:after{content:'✦';position:absolute;color:#f7b74f;top:0;right:0}
+.owl.cheer .lift{animation:hop .9s ease-in-out 2}
+.owl.cheer .wingB{animation:wave 1.3s ease-in-out 2}
+#content:has(#toPrefs) .row{align-items:baseline;gap:20px;padding-block:12px}
+#content:has(#toPrefs) b{color:var(--lav)}

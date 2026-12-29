@@ -1,0 +1,105 @@
+[hidden]{display:none!important}
+#triggers{display:flex;gap:5px;margin:0 0 10px;align-items:center}
+#triggers button{flex:1;font-size:15px;gap:7px;border:1px solid var(--rule);color:var(--quiet);min-height:36px}
+#triggers button[aria-pressed=true]{background:var(--selected);border-color:var(--accent);color:var(--lav)}
+#triggers svg,.planner svg,.wakePin svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#planRow{display:flex;align-items:center;gap:4px;margin-top:6px;justify-content:space-between}
+#planInfo{font-size:14px;color:var(--quiet);white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+#plan{color:var(--lav);font-size:14px;min-height:28px;white-space:nowrap;text-decoration:underline;text-underline-offset:3px}
+.wakePin{display:grid;place-items:center;background:#ffcc64;color:#321952;border-radius:50%;border:2px solid #301740;box-shadow:0 2px 8px #10081966}
+#trip{padding-bottom:7px;font-size:14px}
+#trip .row{border-top:1px solid var(--rule);padding:12px 0}
+#trip strong{color:var(--lav)}
+#progress{height:5px;border-radius:5px;background:var(--rule);overflow:hidden}
+#progress div{height:100%;background:var(--accent);transition:width .2s}
+#tripAlert{font-size:14px;margin-top:10px;color:var(--quiet)}
+#timing:not(:empty){font-size:16px;margin-top:3px;font-weight:800}
+[data-state] #remaining,[data-state] #timing{padding-right:25%}
+#dialog:has(.planner){max-height:94dvh;width:min(94vw,450px)}
+.planner strong{display:block;overflow-wrap:anywhere;color:var(--lav)}
+.planner p{font-size:15px}.planner .problem{color:var(--alert)}
+.planner button{font-size:16px;margin-top:10px;min-height:42px;height:auto}
+.planner .option{border:1px solid var(--lav);color:var(--lav);width:100%}
+.planner .manual{border-top:1px dashed var(--rule);margin-top:18px;padding-top:14px}
+.planner .row{justify-content:flex-start;padding:0;min-height:36px}
+#speed{border:1px solid var(--rule);padding:6px;border-radius:6px;max-width:90px;text-align:center;margin-left:auto;background:var(--head)}
+.drawing #ticket,.drawing header>*:not(.logo),.drawing #controls #locate{display:none}
+#drawing{position:absolute;bottom:30px;left:50%;transform:translateX(-50%);background:var(--panel);border:1px solid var(--lav);padding:12px 15px;border-radius:16px;text-align:center;width:min(94%,430px);box-shadow:0 4px 24px #15043255}
+#drawing div{display:flex;justify-content:center;gap:7px;margin-top:9px}
+#drawing button{font-size:14px;background:var(--hover);flex:1}
+#drawing #doneDraw{background:var(--btn);color:white}
+#drawing button:disabled{opacity:.5}
+#ticket{--space:clamp(7px,1.23vh,18px)}
+#tip #zo{width:clamp(58px,8vh,87px)}
+@media(min-width:761px) and (max-height:900px){
+ #ticket{--space:9px}
+ #choices{margin-top:4px}
+ #ticket .cap{display:none}
+ #sounds button{flex-direction:row;padding:6px 0 10px}
+ #ticket #tip #zo{width:58px}
+}
+@media(min-width:761px) and (max-height:803px){
+ #ticket{--space:7px}
+ #ticket #area{display:none}
+ #ticket #tip #zo{width:50px}
+ #planRow{margin-top:1px}
+ #triggers{margin-bottom:6px}
+ #ticket #startBox{display:flex;gap:15px;padding:3px 0 8px}
+ #startBox .primary{flex:1;height:44px;font-size:17px}
+ #ticket #outfitName{display:none}
+}
+@media(max-width:760px){
+ #ticket{--space:clamp(4px,.83vh,10px);max-height:76%}
+ #ticket #tip #zo{width:51px}
+ #triggers{margin-bottom:5px}
+ #triggers button{font-size:14px;min-height:31px;gap:5px}
+ #triggers svg{width:17px;height:17px}
+ #planRow{margin-top:1px}
+ #ticket #startBox{display:flex;align-items:center;gap:14px;padding:2px 0 7px}
+ #startBox .primary{flex:1;height:43px;font-size:16px}
+ #planInfo,#plan{font-size:13px}
+ #credit{max-width:calc(100% - 55px);font-size:10px}
+ #ticket #outfitName{display:none}
+ #ticket .place #timing{font-size:15px}
+ #drawing{bottom:14px}
+}
+@media(max-width:760px) and (max-height:760px){
+ #ticket{--space:4px;max-height:80%}
+ #ticket #tip #zo{width:40px}
+ #ticket #tip div{font-size:13px}
+ #plan{min-height:23px}
+}
+@media(max-width:760px) and (max-height:648px){
+ #ticket .stub{position:sticky;bottom:0}
+ #ticket #tip{display:none}
+ #ticket #startBox .primary{font-size:14px;height:37px;gap:5px}
+ #ticket #startBox{padding-bottom:4px;gap:8px}
+ #ticket #startBox .link{font-size:13px}
+ #ticket #triggers button{font-size:13px;min-height:28px}
+ #planInfo{font-size:12px}
+}
+@media(max-width:360px){
+ #ticket #startBox .primary{font-size:14px}
+ #ticket #startBox{gap:8px}
+ #ticket #sounds button{font-size:12px}
+ #ticket #trip .row{font-size:13px}
+ #ticket #planRow{gap:6px}
+}
+@media(max-height:500px){#ticket{max-height:96%}}
+.drawing #searchForm{display:none}
+.drawing #controls{bottom:150px}
+@media(max-width:760px){.drawing #controls{bottom:auto}}
+.routed:not(.folded) .marker span{display:none}
+.routed .marker svg{transform-origin:center bottom;transform:scale(.82)}
+.routed .userDot{z-index:1700!important}
+@media(max-width:760px){
+ .routed .marker svg{transform:scale(.59)}
+ .routed .wakePin{width:26px!important;height:26px!important;margin:-13px!important}
+ #credit{line-height:1.2}
+ #routeCredit{white-space:nowrap}
+}
+@media(max-width:760px) and (max-height:750px){
+ .routed .marker svg{transform:scale(.49)}
+ .routed .wakePin{width:23px!important;height:23px!important;margin:-11px!important}
+}
+body[data-state] #ticket #startBox{display:none}
