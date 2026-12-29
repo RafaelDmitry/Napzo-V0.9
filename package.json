@@ -1,0 +1,1 @@
+{"private":true,"scripts":{"dev":"node worker/preview.mjs","build":"node worker/build.mjs","test":"node src/path.test.cjs && node src/services.test.cjs && node src/clock.test.cjs && node src/live.test.mjs && node src/travel.test.cjs"}}
